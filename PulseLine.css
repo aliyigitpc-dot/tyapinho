@@ -1,0 +1,59 @@
+import PulseLine from './PulseLine';
+import './About.css';
+
+const CREDENTIALS = [
+  { label: 'Master Trainer Sertifikası', detail: 'Uluslararası akreditasyon' },
+  { label: 'Sporcu Sağlığı & Performans', detail: 'İleri seviye uzmanlık' },
+  { label: 'Beslenme & Vücut Kompozisyonu', detail: 'Kişiye özel planlama' },
+  { label: 'Yaralanma Sonrası Rehabilitasyon', detail: 'Güvenli dönüş programları' },
+];
+
+export default function About() {
+  return (
+    <section id="hakkimda" className="about">
+      <div className="container">
+        <div className="about__grid">
+          <div className="about__lead">
+            <p className="eyebrow">Hakkımda</p>
+            <h2 className="section-title">
+              Sahadan gelen bilgi,
+              <br />
+              bilimle desteklenir.
+            </h2>
+          </div>
+
+          <div className="about__body">
+            <p>
+              Yıllarca profesyonel sporculuk yaptım; bugün o disiplini sağlık
+              ve vücut geliştirme bilimiyle birleştirerek İstanbul'da
+              danışanlarıma aktarıyorum. Master Trainer unvanımla; kuvvet
+              antrenmanı, hareketlilik ve sürdürülebilir vücut kompozisyonu
+              üzerine çalışıyorum.
+            </p>
+            <p>
+              Her program; danışanın geçmişi, hedefleri ve yaşam biçimi
+              üzerine kurulur. Kısa vadeli sonuçlar değil, uzun vadede
+              koruyabileceğin bir yaşam biçimi hedefliyoruz.
+            </p>
+
+            <ul className="about__credentials">
+              {CREDENTIALS.map((c) => (
+                <li key={c.label}>
+                  <span className="about__credential-dot" />
+                  <div>
+                    <p className="about__credential-label">{c.label}</p>
+                    <p className="about__credential-detail">{c.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div className="about__divider">
+        <PulseLine />
+      </div>
+    </section>
+  );
+}

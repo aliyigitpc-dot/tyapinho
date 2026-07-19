@@ -1,0 +1,27 @@
+import './Results.css';
+
+const METRICS = [
+  { value: '12+', label: 'Yıllık Antrenörlük Deneyimi' },
+  { value: '400+', label: 'Tamamlanan Dönüşüm Programı' },
+  { value: '%92', label: 'Programını Sürdüren Danışan Oranı' },
+  { value: '8', label: 'Profesyonel Kulüp / Federasyon İş Birliği' },
+];
+
+export default function Results() {
+  return (
+    <section id="sonuclar" className="results">
+      <div className="results__glow" aria-hidden="true" />
+      <div className="container">
+        <p className="eyebrow results__eyebrow">Sayılarla</p>
+        <div className="results__grid">
+          {METRICS.map((m) => (
+            <div key={m.label} className="results__item">
+              <p className="results__value">{m.value}</p>
+              <p className="results__label">{m.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

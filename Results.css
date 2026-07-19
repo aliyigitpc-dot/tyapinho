@@ -1,0 +1,49 @@
+import './Testimonials.css';
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'Timuçin ile çalışmaya başladıktan sonra hem gücüm hem duruşum belirgin şekilde değişti. Her program gerçekten bana özel hazırlandı.',
+    name: 'E. Kaya',
+    role: 'Danışan · 8 aydır çalışıyor',
+  },
+  {
+    quote:
+      'Sakatlık sonrası spora dönüşümde bana en çok güven veren şey, adım adım ve doktor kontrollü ilerlememizdi.',
+    name: 'M. Demir',
+    role: 'Amatör Sporcu',
+  },
+  {
+    quote:
+      'Beslenme ve antrenmanı birlikte planlaması sonuçların kalıcı olmasını sağladı. Artık bir yaşam biçimi haline geldi.',
+    name: 'S. Aydın',
+    role: 'Danışan · 1 yıldır çalışıyor',
+  },
+];
+
+export default function Testimonials() {
+  return (
+    <section id="yorumlar" className="testimonials">
+      <div className="container">
+        <p className="eyebrow">Yorumlar</p>
+        <h2 className="section-title testimonials__title">
+          Danışanlarımın
+          <br />
+          deneyimi.
+        </h2>
+
+        <div className="testimonials__grid">
+          {TESTIMONIALS.map((t) => (
+            <figure key={t.name} className="testimonial-card">
+              <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+              <figcaption>
+                <p className="testimonial-card__name">{t.name}</p>
+                <p className="testimonial-card__role">{t.role}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

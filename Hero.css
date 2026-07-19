@@ -1,0 +1,61 @@
+import './Services.css';
+
+const SERVICES = [
+  {
+    icon: '01',
+    title: 'Bire Bir Antrenman',
+    desc: 'İstanbul içinde stüdyo veya tesiste, tamamen sana özel kuvvet ve kondisyon programı.',
+  },
+  {
+    icon: '02',
+    title: 'Vücut Geliştirme Programı',
+    desc: 'Kas kütlesi kazanımı ve yağ oranı yönetimi için periyodize antrenman planları.',
+  },
+  {
+    icon: '03',
+    title: 'Beslenme Danışmanlığı',
+    desc: 'Antrenmanla uyumlu, sürdürülebilir ve gerçekçi beslenme programları.',
+  },
+  {
+    icon: '04',
+    title: 'Sporcu Performans Takibi',
+    desc: 'Aktif sporcular için performans ölçümü, mobilite ve yaralanma önleme çalışmaları.',
+  },
+  {
+    icon: '05',
+    title: 'Online Koçluk',
+    desc: 'İstanbul dışından danışanlar için haftalık program ve video geri bildirim desteği.',
+  },
+  {
+    icon: '06',
+    title: 'Rehabilitasyon Sonrası Dönüş',
+    desc: 'Sakatlık sonrası güvenli, kademeli ve doktor onaylı antrenmana dönüş süreci.',
+  },
+];
+
+export default function Services() {
+  return (
+    <section id="hizmetler" className="services">
+      <div className="container">
+        <div className="services__head">
+          <p className="eyebrow">Hizmetler</p>
+          <h2 className="section-title">
+            Hedefine göre
+            <br />
+            tasarlanmış programlar.
+          </h2>
+        </div>
+
+        <div className="services__grid">
+          {SERVICES.map((s) => (
+            <article key={s.title} className="service-card">
+              <span className="service-card__icon">{s.icon}</span>
+              <h3 className="service-card__title">{s.title}</h3>
+              <p className="service-card__desc">{s.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
